@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170f2d">
+<title>My Future Princess ❤️ | Happy New Year 2027</title>
+<style>
+:root{--pink:#ff9bc8;--gold:#f6d88d;--ink:#170f2d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#4a285c,#170f2d 60%);color:#fff;font-family:system-ui,"Noto Sans Myanmar",sans-serif;text-align:center}
+section{min-height:100svh;padding:70px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+h1{font-size:clamp(2.2rem,9vw,4.5rem);color:var(--gold);margin:.2em 0;text-shadow:0 0 24px #ff8ac8}
+h2{color:var(--pink);font-size:clamp(1.7rem,6vw,2.6rem)}
+p{line-height:2;max-width:680px;color:#f6eafa;font-size:1.05rem}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(120deg,#ff8cbd,#f6d88d);color:#351738;font-size:1rem;font-weight:800;cursor:pointer;margin:10px;box-shadow:0 8px 25px #0005}
+button.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff55}
+.card{width:min(92%,650px);padding:26px;border:1px solid #ffffff30;border-radius:25px;background:#ffffff10;backdrop-filter:blur(10px);box-shadow:0 15px 50px #0004}
+.photo{width:min(90%,420px);height:360px;object-fit:cover;border-radius:22px;border:3px solid #f6d88d;box-shadow:0 12px 40px #0006}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:20px}
+.nav button{font-size:.9rem;padding:11px 16px}
+#musicStatus{font-size:.85rem;color:#f8c9e0}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 7s linear forwards;z-index:0}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe6a6;box-shadow:0 0 15px #fff;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.3)}}
+.hidden{display:none!important}
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{padding:25px;color:#d9c6e8;font-size:.8rem}
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="assets/myanmar-love-song.mp3" loop preload="auto"></audio>
+
+<section id="welcome">
+  <div class="card fade">
+    <div style="font-size:3rem">🎆 💗 🎆</div>
+    <p>For someone who makes my world beautiful</p>
+    <h1>Happy New Year<br>2027</h1>
+    <h2>My Future Princess ❤️</h2>
+    <p>နှစ်သစ်မှာ ကိုယ်တို့ရဲ့ အချစ်ဇာတ်လမ်းလေးကို<br>စာမျက်နှာအသစ်တစ်ခုကနေ စတင်ကြရအောင်။</p>
+    <button id="enterBtn">Enter My Heart ❤️</button>
+    <p id="musicStatus">ခလုပ်နှိပ်ပြီး သီချင်းလေးနဲ့ စတင်လိုက်ပါ 🎵</p>
+  </div>
+</section>
+
+<section id="letter" class="hidden">
+  <div class="card fade">
+    <h2>💌 My Love Letter</h2>
+    <p>ချစ်ရတဲ့ မင်းရေ…</p>
+    <p>နှစ်သစ်တစ်ခုကို ရောက်လာတိုင်း ကိုယ်ဆုတောင်းမိတာက မင်းပျော်ရွှင်နေဖို့၊ မင်းအိပ်မက်တွေ အကောင်အထည်ဖော်နိုင်ဖို့နဲ့ ကိုယ်တို့နှစ်ယောက် အတူတူ လက်တွဲလျှောက်လှမ်းနိုင်ဖို့ပါ။</p>
+    <p>နေ့ရက်တိုင်းမှာ မင်းကို ပိုချစ်ပေးနိုင်တဲ့သူ ဖြစ်ချင်ပါတယ်။ ❤️</p>
+    <button onclick="showSection('memories')">Our Memories 📸</button>
+  </div>
+</section>
+
+<section id="memories" class="hidden">
+  <h2>📸 Our Memories</h2>
+  <p>ကိုယ်တို့ရဲ့ အမှတ်တရလေးတွေ…</p>
+  <img id="memoryPhoto" class="photo" src="assets/photo-1.jpg" alt="Our memory photo">
+  <div class="nav">
+    <button class="secondary" onclick="changePhoto(-1)">← Previous</button>
+    <button onclick="changePhoto(1)">Next →</button>
+  </div>
+  <p id="photoCount">1 / 3</p>
+  <button onclick="showSection('wishes')">My Wishes ✨</button>
+</section>
+
+<section id="wishes" class="hidden">
+  <div class="card fade">
+    <h2>✨ My Wishes for You</h2>
+    <p>2027 မှာ မင်းရဲ့နေ့ရက်တိုင်း အပြုံးတွေနဲ့ ပြည့်နေပါစေ။</p>
+    <p>စိတ်ကူးထားတဲ့ အိပ်မက်တိုင်း အကောင်အထည်ဖော်နိုင်ပါစေ။</p>
+    <p>ကျန်းမာပျော်ရွှင်ပြီး ကိုယ်တို့နှစ်ယောက်ရဲ့ အနာဂတ်လေး ပိုမိုလှပလာပါစေ။</p>
+    <button onclick="showSection('surprise')">One Last Surprise 🎁</button>
+  </div>
+</section>
+
+<section id="surprise" class="hidden">
+  <div class="card fade">
+    <div style="font-size:4rem">🎁</div>
+    <h2>One Last Surprise</h2>
+    <p>ဒီနှစ်သစ်မှာ ကိုယ်လိုချင်တဲ့ အကောင်းဆုံးလက်ဆောင်က မင်းနဲ့အတူ အနာဂတ်ကို တည်ဆောက်ခွင့်ရဖို့ပါ။</p>
+    <button id="revealBtn">Open My Promise ❤️</button>
+    <p id="promise" class="hidden">ဘယ်လိုအခြေအနေမျိုးမှာပဲဖြစ်ဖြစ် မင်းဘေးမှာ နားလည်ပေးပြီး အားပေးနေမယ့်သူ ဖြစ်ဖို့ ကြိုးစားသွားမယ်။ မင်းဟာ ကိုယ့်ရဲ့ အနာဂတ်မင်းသမီးလေးပါ။ ❤️</p>
+    <button class="secondary" onclick="showSection('goodbye')">Continue 💗</button>
+  </div>
+</section>
+
+<section id="goodbye" class="hidden">
+  <div class="card fade">
+    <h1>Forever With You ❤️</h1>
+    <h2>Happy New Year 2027</h2>
+    <p>ဒီခရီးလေးကို အဆုံးထိ လိုက်ကြည့်ပေးလို့ ကျေးဇူးတင်ပါတယ်။</p>
+    <p>ချစ်ခြင်းများစွာဖြင့်…</p>
+    <button id="finishBtn">Finish & Stop Music 🌙</button>
+    <p id="finished" class="hidden">Sweet dreams, My Future Princess. ❤️</p>
+  </div>
+</section>
+<footer>Made with love • My Future Princess ❤️ • 2027</footer>
+
+<script>
+const music=document.getElementById('bgMusic');
+const sections=['welcome','letter','memories','wishes','surprise','goodbye'];
+let photoIndex=0;
+const photos=['assets/photo-1.jpg','assets/photo-2.jpg','assets/photo-3.jpg'];
+
+function showSection(id){
+  sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='goodbye'){ /* music stops only when Finish is pressed */ }
+}
+document.getElementById('enterBtn').addEventListener('click',async()=>{
+  try{await music.play();document.getElementById('musicStatus').textContent='သီချင်းဖွင့်နေပါပြီ 🎵';}
+  catch(e){document.getElementById('musicStatus').textContent='သီချင်းဖွင့်ရန် ထပ်နှိပ်ပေးပါ။';}
+  showSection('letter');
+});
+function changePhoto(step){
+  photoIndex=(photoIndex+step+photos.length)%photos.length;
+  document.getElementById('memoryPhoto').src=photos[photoIndex];
+  document.getElementById('photoCount').textContent=(photoIndex+1)+' / '+photos.length;
+}
+document.getElementById('revealBtn').addEventListener('click',()=>{
+  document.getElementById('promise').classList.remove('hidden');
+  document.getElementById('promise').classList.add('fade');
+});
+document.getElementById('finishBtn').addEventListener('click',()=>{
+  music.pause();music.currentTime=0;
+  document.getElementById('finished').classList.remove('hidden');
+});
+setInterval(()=>{
+  const h=document.createElement('div');h.className='heart';h.textContent=['💗','💕','❤️','✨'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*22)+'px';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),7000);
+},850);
+for(let i=0;i<28;i++){
+  const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
